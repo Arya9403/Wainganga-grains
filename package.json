@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "description": "Wainganga Grains rice store \u2014 standalone website with backend (orders saved in orders.json)",
+  "main": "server.js",
+  "name": "wainganga-grains-website",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "1.0.0"
+}

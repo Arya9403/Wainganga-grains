@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wainganga Grains — Pure Grains. Real Goodness.</title>
+<meta name="description" content="Chinnor, Premium Everyday and Dubhraj rice sourced from Bhandara. Delivering all over India.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="announce">From our fields in Bhandara to your home · Delivering all over India · Prices shown are indicative until confirmed</div>
+<header class="site-header">
+  <a class="brand" href="#top">Wainganga <span>Grains</span></a>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#story">Our Story</a>
+    <a href="#bulk">Bulk Orders</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="cartButton" class="cart-btn" type="button">Cart <span id="cartCount">0</span></button>
+</header>
+
+<main id="top">
+  <!-- Hero: Arya's original banner image, used as supplied (logo symbol unchanged) -->
+  <section class="hero">
+    <img src="assets/hero-banner.png" alt="Wainganga Grains — Chinnor, Premium Everyday and Dubhraj rice packets">
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#shop">Shop Rice</a>
+      <a class="btn btn-outline" href="#bulk">Bulk &amp; distributor</a>
+    </div>
+    <ul class="chips">
+      <li>✓ Cleaned &amp; graded</li>
+      <li>✓ No adulteration</li>
+      <li>✓ Delivered across India</li>
+    </ul>
+  </section>
+
+  <section id="shop" class="section">
+    <h2>Our Rice Range</h2>
+    <p class="section-sub">Pure Grains. Real Goodness. Sourced from Bhandara, carefully cleaned and naturally processed.</p>
+    <div id="products" class="products"></div>
+  </section>
+
+  <section id="story" class="section story">
+    <h2>From Our Fields to Your Home</h2>
+    <p>Wainganga Grains brings you the finest rice from the rich soils of Bhandara — carefully cleaned, consistently graded, with no additives and no adulteration, sealed in food-grade packaging.</p>
+    <div class="values">
+      <div><strong>Clean</strong><span>Cleaned &amp; graded</span></div>
+      <div><strong>Natural</strong><span>No additives</span></div>
+      <div><strong>Wholesome</strong><span>No adulteration</span></div>
+      <div><strong>Bhandara</strong><span>Sourced from Bhandara</span></div>
+    </div>
+  </section>
+
+  <section id="bulk" class="section">
+    <h2>Bulk &amp; Distributor Enquiries</h2>
+    <p class="section-sub">For shops, restaurants and distributors — tell us what you need and we will get back to you. You can also email us at <a href="mailto:aryamore9403@gmail.com">aryamore9403@gmail.com</a>.</p>
+    <form id="enquiryForm" class="form-card">
+      <label>Your name <input name="name" required></label>
+      <label>Phone / WhatsApp <input name="phone" required inputmode="tel"></label>
+      <label>City <input name="city"></label>
+      <label>What do you need?
+        <textarea name="message" rows="4" placeholder="e.g. 25 kg Chinnor x 20 bags every month"></textarea>
+      </label>
+      <button class="btn btn-green" type="submit">Send enquiry on WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer id="contact">
+  <p><strong>Wainganga Grains</strong> — Pure Grains. Real Goodness.</p>
+  <p>Contact: <a href="tel:+919403616281">+91 9403616281</a> · <a href="mailto:aryamore9403@gmail.com">aryamore9403@gmail.com</a> · Delivering all over India · Delivery ₹49, free above ₹999</p>
+  <p class="fine">Prices shown are indicative until confirmed.</p>
+</footer>
+
+<!-- Cart drawer -->
+<div id="cartOverlay" class="overlay" hidden></div>
+<aside id="cartDrawer" class="drawer" aria-label="Shopping cart" hidden>
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button id="closeCart" type="button" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <form id="couponForm" class="coupon">
+    <input id="couponInput" placeholder="Coupon code (try WELCOME10)">
+    <button type="submit">Apply</button>
+  </form>
+  <p id="couponMsg" class="msg"></p>
+  <div id="cartTotals" class="totals"></div>
+  <button id="checkoutButton" class="btn btn-green btn-block" type="button">Proceed to Checkout</button>
+</aside>
+
+<!-- Checkout modal -->
+<div id="checkoutModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="drawer-head">
+      <h3>Checkout</h3>
+      <button id="closeCheckout" type="button" aria-label="Close checkout">✕</button>
+    </div>
+    <form id="checkoutForm">
+      <label>Full name <input name="name" required></label>
+      <label>Phone <input name="phone" required inputmode="tel"></label>
+      <label>Delivery address <textarea name="address" required rows="3"></textarea></label>
+      <label>City <input name="city" required></label>
+      <label>PIN code <input name="pin" required inputmode="numeric" pattern="[0-9]{6}"></label>
+      <fieldset>
+        <legend>Payment method</legend>
+        <label class="radio"><input type="radio" name="payment" value="upi" checked> UPI — pay now</label>
+        <label class="radio"><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+      </fieldset>
+      <div id="checkoutTotals" class="totals"></div>
+      <button class="btn btn-gold btn-block" type="submit">Place Order</button>
+    </form>
+    <div id="orderSuccess" hidden></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

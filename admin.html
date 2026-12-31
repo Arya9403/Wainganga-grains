@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wainganga Grains — Admin (Orders)</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .admin-wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+  .order-card{background:#fff;border:1px solid #ddd6c4;border-radius:14px;padding:16px;margin:14px 0}
+  .order-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#eef2e6;font-size:.85em}
+  .pill.warn{background:#fdeec9}.pill.good{background:#dff2df}
+  .order-card small{color:#666}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .actions button,.actions select{padding:8px 12px;border-radius:10px;border:1px solid #1e4634;background:#fff;cursor:pointer}
+  .actions button.primary{background:#1e4634;color:#fff}
+  #loginBox{background:#fff;border:1px solid #ddd6c4;border-radius:14px;padding:20px;max-width:420px;margin:40px auto}
+  #loginBox input{width:100%;padding:10px;margin:8px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="announce">Wainganga Grains — Admin · Only for the owner · aryamore9403@gmail.com</div>
+<div class="admin-wrap">
+  <h1>Orders</h1>
+  <p>All orders placed on the website will appear here. A UPI order stays
+     <strong>pending verification</strong> at first — check the money in your
+     UPI/bank app, then click "Mark UPI payment received".</p>
+
+  <div id="loginBox">
+    <h3>Admin password</h3>
+    <p><small>Default password: <code>wainganga123</code> — please change it (see the README).</small></p>
+    <input id="pw" type="password" placeholder="Admin password">
+    <button class="btn btn-green btn-block" id="loginBtn" type="button">Show orders</button>
+    <p id="loginMsg" class="msg"></p>
+  </div>
+
+  <div id="ordersBox" hidden>
+    <p><button class="btn btn-green" id="refreshBtn" type="button">Refresh orders</button>
+       <span id="count"></span></p>
+    <div id="orders"></div>
+  </div>
+</div>
+
+<script>
+let adminPassword = sessionStorage.getItem("wg-admin-pw") || "";
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: { "Content-Type": "application/json",
+               "x-admin-password": adminPassword, ...(options.headers || {}) }
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
+  return res.json();
+}
+
+function paymentPill(o) {
+  if (o.payment === "upi" && o.paymentStatus === "pending_verification")
+    return '<span class="pill warn">UPI — pending verification</span>';
+  if (o.paymentStatus === "received")
+    return '<span class="pill good">UPI payment received ✓</span>';
+  return '<span class="pill">Cash on Delivery</span>';
+}
+
+async function loadOrders() {
+  const orders = await api("/api/orders");
+  $("loginBox").hidden = true;
+  $("ordersBox").hidden = false;
+  $("count").textContent = " — " + orders.length + " order(s)";
+  $("orders").innerHTML = orders.length === 0
+    ? "<p>No orders have come in yet.</p>"
+    : orders.slice().reverse().map(o => `
+      <div class="order-card">
+        <div class="order-head">
+          <strong>${esc(o.code)}</strong>
+          <span>${paymentPill(o)} <span class="pill">${esc(o.status || "new")}</span></span>
+        </div>
+        <p>${esc(o.name)} · ${esc(o.phone)}<br>
+           <small>${esc(o.address)}, ${esc(o.city)} ${esc(o.pin)}<br>
+           ${new Date(o.placedAt || o.receivedAt).toLocaleString("en-IN")}</small></p>
+        <p>${(o.items || []).map(i =>
+          `${esc(i.name)} ${esc(i.pack)} × ${i.qty} — ${inr(i.price * i.qty)}`).join("<br>")}</p>
+        <p><strong>Total: ${inr(o.totals && o.totals.total)}</strong>
+           <small>(subtotal ${inr(o.totals && o.totals.subtotal)},
+           delivery ${inr(o.totals && o.totals.delivery)}${o.coupon ? ", coupon " + esc(o.coupon) : ""})</small></p>
+        <div class="actions">
+          ${o.payment === "upi" && o.paymentStatus !== "received"
+            ? `<button class="primary" data-received="${esc(o.code)}" type="button">Mark UPI payment received</button>` : ""}
+          <label>Status:
+            <select data-status="${esc(o.code)}">
+              ${["new","confirmed","dispatched","delivered","cancelled"].map(s =>
+                `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </label>
+          <a href="https://wa.me/91${esc(String(o.phone).replace(/\D/g,"").slice(-10))}"
+             target="_blank" rel="noopener">WhatsApp customer</a>
+        </div>
+      </div>`).join("");
+}
+
+$("loginBtn").addEventListener("click", async () => {
+  adminPassword = $("pw").value;
+  try {
+    await loadOrders();
+    sessionStorage.setItem("wg-admin-pw", adminPassword);
+  } catch (e) {
+    $("loginMsg").textContent = "Wrong password, or the server is not running. Please try again.";
+  }
+});
+$("refreshBtn").addEventListener("click", () => loadOrders().catch(() => {}));
+document.addEventListener("click", async e => {
+  const btn = e.target.closest("[data-received]");
+  if (btn) {
+    await api("/api/orders/" + encodeURIComponent(btn.dataset.received), {
+      method: "PATCH", body: JSON.stringify({ paymentStatus: "received", status: "confirmed" })
+    });
+    loadOrders();
+  }
+});
+document.addEventListener("change", async e => {
+  const sel = e.target.closest("[data-status]");
+  if (sel) {
+    await api("/api/orders/" + encodeURIComponent(sel.dataset.status), {
+      method: "PATCH", body: JSON.stringify({ status: sel.value })
+    });
+    loadOrders();
+  }
+});
+if (adminPassword) loadOrders().catch(() => { sessionStorage.removeItem("wg-admin-pw"); });
+</script>
+</body>
+</html>

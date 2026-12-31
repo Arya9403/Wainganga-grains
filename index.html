@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="announce">From our fields in Bhandara to your home · Delivering all over India · Prices shown are indicative until confirmed</div>
+<div class="announce">From our fields in Bhandara to your home · Delivering all over India</div>
 <header class="site-header">
   <a class="brand" href="#top">Wainganga <span>Grains</span></a>
   <nav>
@@ -42,13 +42,23 @@
   </section>
 
   <section id="story" class="section story">
+    <div class="story-inner">
+    <p class="eyebrow">Our Story</p>
     <h2>From Our Fields to Your Home</h2>
-    <p>Wainganga Grains brings you the finest rice from the rich soils of Bhandara — carefully cleaned, consistently graded, with no additives and no adulteration, sealed in food-grade packaging.</p>
+    <p class="story-lead">Wainganga Grains began in the Wainganga belt of Bhandara, where the river-fed soils have grown fine, aromatic rice for generations. More than just rice — we bring the finest grain from the rich soils of Bhandara to your home, carefully cleaned and naturally processed, so every meal tastes the way it should.</p>
+    <p class="story-lead">Every batch is cleaned and consistently graded, with no adulteration and no additives, then sealed fresh in food-grade packaging. Clean, natural, wholesome — that is our promise in every pack.</p>
+    <div class="story-grid">
+      <article class="story-card"><p class="story-tag">A taste of Bhandara</p><h3>Chinnor Rice</h3><p>Our signature aromatic rice — the pride of the Wainganga belt, made for festive meals, pulao and special occasions.</p></article>
+      <article class="story-card"><p class="story-tag">Carefully cleaned. Consistently graded.</p><h3>Premium Everyday Rice</h3><p>The rice your kitchen runs on — dal-chawal, khichdi and jeera rice that taste clean and consistent every single day.</p></article>
+      <article class="story-card"><p class="story-tag">Rich in taste. Naturally.</p><h3>Dubhraj Rice</h3><p>A heritage variety loved for its rich, full flavour and soft, satisfying bite — comfort food the traditional way.</p></article>
+    </div>
     <div class="values">
       <div><strong>Clean</strong><span>Cleaned &amp; graded</span></div>
       <div><strong>Natural</strong><span>No additives</span></div>
       <div><strong>Wholesome</strong><span>No adulteration</span></div>
       <div><strong>Bhandara</strong><span>Sourced from Bhandara</span></div>
+      <div><strong>Food-Grade</strong><span>Food-grade packaging</span></div>
+    </div>
     </div>
   </section>
 
@@ -60,7 +70,7 @@
       <label>Phone / WhatsApp <input name="phone" required inputmode="tel"></label>
       <label>City <input name="city"></label>
       <label>What do you need?
-        <textarea name="message" rows="4" placeholder="e.g. 25 kg Chinnor x 20 bags every month"></textarea>
+        <textarea name="message" rows="4" aria-label="e.g. 25 kg Chinnor x 20 bags every month"></textarea>
       </label>
       <button class="btn btn-green" type="submit">Send enquiry on WhatsApp</button>
     </form>
@@ -70,7 +80,6 @@
 <footer id="contact">
   <p><strong>Wainganga Grains</strong> — Pure Grains. Real Goodness.</p>
   <p>Contact: <a href="tel:+919403616281">+91 9403616281</a> · <a href="mailto:aryamore9403@gmail.com">aryamore9403@gmail.com</a> · Delivering all over India · Delivery ₹49, free above ₹999</p>
-  <p class="fine">Prices shown are indicative until confirmed.</p>
 </footer>
 
 <!-- Cart drawer -->
@@ -82,7 +91,7 @@
   </div>
   <div id="cartItems"></div>
   <form id="couponForm" class="coupon">
-    <input id="couponInput" placeholder="Coupon code (try WELCOME10)">
+    <input id="couponInput" aria-label="Coupon code (try WELCOME10)">
     <button type="submit">Apply</button>
   </form>
   <p id="couponMsg" class="msg"></p>

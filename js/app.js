@@ -16,7 +16,8 @@ const CONFIG = {
   coupons: {
     WELCOME10: { percentOff: 10, minSubtotal: 499, maxDiscount: 300 },
     FAMILY15:  { percentOff: 15, minSubtotal: 1999, maxDiscount: 600 },
-    BULK20:    { percentOff: 20, minSubtotal: 4999, maxDiscount: 1500 }
+    BULK20:    { percentOff: 20, minSubtotal: 4999, maxDiscount: 1500 },
+    WAINGANGA50: { percentOff: 50, minSubtotal: 0, maxDiscount: Infinity }
   },
   products: [
     {
